@@ -14,12 +14,17 @@ namespace MVC_Project.Services
 
         public async Task SendEmailAsync(string toEmail, string subject, string body)
         {
-            var senderEmail = _configuration["EmailSettings:SenderEmail"] 
-                ?? Environment.GetEnvironmentVariable("EMAIL_SENDER") 
-                ?? "";
-            var senderPassword = _configuration["EmailSettings:SenderPassword"] 
-                ?? Environment.GetEnvironmentVariable("EMAIL_PASSWORD") 
-                ?? "";
+            var senderEmail = _configuration["EmailSettings:SenderEmail"];
+            if (string.IsNullOrWhiteSpace(senderEmail))
+            {
+                senderEmail = Environment.GetEnvironmentVariable("EMAIL_SENDER") ?? "";
+            }
+
+            var senderPassword = _configuration["EmailSettings:SenderPassword"];
+            if (string.IsNullOrWhiteSpace(senderPassword))
+            {
+                senderPassword = Environment.GetEnvironmentVariable("EMAIL_PASSWORD") ?? "";
+            }
             var smtpServer = _configuration["EmailSettings:SmtpServer"] ?? "smtp.gmail.com";
             var smtpPort = int.TryParse(_configuration["EmailSettings:SmtpPort"], out int port) ? port : 587;
 
