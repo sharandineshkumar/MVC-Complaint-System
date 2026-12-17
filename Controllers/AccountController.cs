@@ -54,19 +54,11 @@ namespace MVC_Project.Controllers
         public async Task<IActionResult> Login(string email, string password)
         {
             
-            if (!_userService.EmailExists(email))
-            {
-                ModelState.AddModelError("email", "No account found with this email address");
-                return View();
-            }
-
-           
             var user = _userService.GetUserByEmailAndPassword(email, password);
 
             if (user == null)
             {
-                
-                ModelState.AddModelError("password", "Incorrect password. Please try again.");
+                ModelState.AddModelError("password", "Incorrect email ID or password.");
                 return View();
             }
 
